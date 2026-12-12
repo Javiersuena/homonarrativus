@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rueda de Domingo Ferrandis · Persona y personaje</title>
+<style>
+:root{font-family:Georgia,'Times New Roman',serif;color:#161616;background:#f8f8f6}
+*{box-sizing:border-box}body{margin:0}header{background:#fff;border-bottom:1px solid #c9c9c9;padding:24px clamp(14px,4vw,52px) 16px}
+.eyebrow{font:600 11px/1.4 Arial,sans-serif;color:#666;letter-spacing:.14em}h1{font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin:9px 0 8px;font-weight:500}header p{margin:0;color:#555;font-size:14px}
+.main{display:grid;grid-template-columns:minmax(460px,1.55fr) minmax(290px,1fr);gap:20px;max-width:1360px;margin:24px auto;padding:0 18px}
+.left{background:white;border:1px solid #cfcfcf;box-shadow:0 2px 12px #00000007;border-radius:4px;padding:14px 12px 20px}.right{background:#fff;border:1px solid #d1d1d1;border-radius:4px;padding:22px}
+svg{width:100%;height:auto;display:block;max-height:860px;touch-action:manipulation}
+.slice{cursor:pointer;transition:fill .12s ease}.slice:hover{fill:#d1d1d1!important}.slice.active{fill:#b1b1b1!important}.slice.extra{fill:#ddd!important}.piece{pointer-events:none;font-family:Arial,Helvetica,sans-serif;font-weight:600;fill:#222}.slice-outline{pointer-events:none}
+.centerText{font-family:Arial,sans-serif;font-size:14px;font-weight:700;fill:#151515;text-anchor:middle}
+.help{font:13px/1.5 Arial,sans-serif;color:#555;padding:0 12px;margin:0}
+.intro{font:14px/1.55 Arial,sans-serif;color:#3d3d3d;margin:0 0 16px}
+.controls{display:grid;gap:9px}.ctrl{border:1px solid #ddd;padding:11px 12px;display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:10px}
+.ctrl strong{font:700 12px Arial,sans-serif;letter-spacing:.03em}.ctrl .chosen{font:14px Arial,sans-serif;display:block;padding-top:4px;color:#242424}
+.actions{display:flex;gap:6px}button{font:600 12px Arial,sans-serif;border:1px solid #999;background:white;border-radius:3px;padding:7px 10px;cursor:pointer}button:hover{background:#eee}.mini{font-size:14px;min-width:32px}.secondary{border-color:#b7b7b7;color:#444}.wide{padding:10px 12px;width:100%;margin-top:13px}
+.selection{padding:15px;border:1px solid #bbb;background:#f7f7f7;margin-top:18px}.selection h3{font-size:18px;font-weight:normal;margin:0 0 11px}.selection p{font:13px/1.55 Arial,sans-serif;margin:6px 0}.selection b{font-weight:700}.foot{font:12px/1.55 Arial,sans-serif;color:#555;margin-top:14px}
+@media(max-width:930px){.main{grid-template-columns:1fr;gap:12px}.left,.right{padding:12px}.main{padding:0 10px}.ctrl{grid-template-columns:19px 1fr auto}svg{max-height:650px}}@media(max-width:480px){.ctrl{grid-template-columns:14px 1fr auto}.actions{gap:3px}.mini{padding:5px 6px}}
+@media print{header{padding:8mm 10mm}.right{page-break-before:always}.main{display:block}.left{border:0;box-shadow:none}button{display:none}}
+</style></head>
+<body><header><div class="eyebrow">HOMO NARRATIVUS / DOMINGO FERRANDIS</div><h1>RUEDA DE DOMINGO FERRANDIS</h1><p>Cartografía combinatoria de la persona y del personaje</p></header>
+<div class="main"><section class="left"><svg id="wheel" viewBox="0 0 900 900" role="img" aria-label="Rueda de Domingo Ferrandis con seis anillos concéntricos que se pueden combinar por separado"></svg>
+<p class="help">Haz clic en cualquier sector para escogerlo. Los botones ◀ ▶ giran cada anillo de forma independiente. «+» permite sumar opciones que coexisten.</p></section>
+<aside class="right"><p class="intro">El biotipo se conserva mientras cruzas los ámbitos de relación, las situaciones, los motivos, el pensamiento, el afecto y las conductas. Cambia una pieza y aparece otra posibilidad para la misma persona.</p>
+<div id="controls" class="controls"></div>
+<div class="selection"><h3>Combinación seleccionada</h3><div id="summary"></div><button class="wide secondary" id="reset">Restablecer los seis anillos</button></div>
+<p class="foot">Los tres ámbitos pueden actuar simultáneamente. También pueden coexistir varias dimensiones DIAMONDS, deseos o emociones. La rueda explora posibilidades escénicas, no predice ni diagnostica conductas. Concepto y metodología: Domingo Ferrandis.</p></aside></div>
+<script>
+const rings=[{"id": "A", "name": "Ámbitos de relación", "short": "ÁMBITOS", "opts": ["Subjetivo", "Intrasubjetivo", "Intersubjetivo"], "ex": "Los tres ámbitos pueden coexistir."}, {"id": "B", "name": "Situaciones · DIAMONDS", "short": "SITUACIONES", "opts": ["Deber", "Intelecto", "Adversidad", "Atracción", "Positividad", "Negatividad", "Engaño", "Sociabilidad"], "ex": "Las dimensiones situacionales se superponen."}, {"id": "C", "name": "Necesidades · deseos · valores", "short": "MOTORES", "opts": ["Amar", "Pertenecer", "Crear", "Conocer", "Disfrutar", "Proteger", "Competir", "Dominar", "Autonomía", "Reparar", "Aprobación", "Sentido"], "ex": "Distintos motores pueden entrar en conflicto."}, {"id": "D", "name": "Percepción · pensamiento", "short": "PENSAMIENTO", "opts": ["Interpreta", "Recuerda", "Imagina", "Sospecha", "Anticipa", "Duda", "Razona", "Fantasea", "Se justifica", "Compara", "Proyecta", "Se engaña"], "ex": "La interpretación depende de la historia y del momento."}, {"id": "E", "name": "Cuerpo · emoción · sentimiento", "short": "AFECTO / CUERPO", "opts": ["Alegría", "Ira", "Miedo", "Tristeza", "Vergüenza", "Orgullo", "Afecto", "Culpa", "Celos", "Deseo", "Serenidad", "Fatiga"], "ex": "Pueden coexistir estados afectivos contradictorios."}, {"id": "F", "name": "Decisión · conducta", "short": "CONDUCTA", "opts": ["Escucha", "Calla", "Miente", "Confiesa", "Ayuda", "Protege", "Se aleja", "Negocia", "Seduce", "Ataca", "Cede", "Se rebela"], "ex": "Lo que hace modifica los encuentros siguientes."}];
+const bounds=[53,100,153,206,259,312,365];
+const svgNS='http://www.w3.org/2000/svg';
+const states=rings.map(()=>({current:0,extra:[]}));
+const cx=450,cy=448;
+function el(tag,attrs={},text=''){const n=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(text)n.textContent=text;return n;}
+function rad(deg){return deg*Math.PI/180}
+function point(r,a){return [cx+r*Math.cos(rad(a)),cy-r*Math.sin(rad(a))]}
+function wedge(ri,idx,offset){const n=rings[ri].opts.length,step=360/n,mid=90-(idx-offset)*step,start=mid-step/2,end=mid+step/2;const [ix,iy]=point(bounds[ri],start),[ox,oy]=point(bounds[ri+1],start);let d=`M ${ix} ${iy} L ${ox} ${oy}`;for(let s=1;s<=8;s++){const [x,y]=point(bounds[ri+1],start+(end-start)*s/8);d+=` L ${x} ${y}`;}for(let s=8;s>=0;s--){const [x,y]=point(bounds[ri],start+(end-start)*s/8);d+=` L ${x} ${y}`;}return d+' Z';}
+function renderWheel(){const svg=document.getElementById('wheel');svg.replaceChildren();
+const bg=el('circle',{cx,cy,r:378,fill:'#fff',stroke:'#bbb','stroke-width':'.9'});svg.append(bg);
+for(let ri=rings.length-1;ri>=0;ri--){const ring=rings[ri],n=ring.opts.length,step=360/n,s=states[ri];
+  for(let idx=0;idx<n;idx++){
+    const active=idx===s.current,extra=s.extra.includes(idx),p=el('path',{d:wedge(ri,idx,s.current),'class':'slice'+(active?' active':extra?' extra':''),fill:(idx+ri)%2===0?'#f6f6f6':'#fff',stroke:'#aaa','stroke-width':'1'});
+    p.addEventListener('click',ev=>{if(ev.shiftKey){toggleExtra(ri,idx)}else{states[ri].current=idx;states[ri].extra=states[ri].extra.filter(j=>j!==idx);render()}});svg.appendChild(p);
+    const angle=90-(idx-s.current)*step,rm=(bounds[ri]+bounds[ri+1])/2,[x,y]=point(rm,angle);
+    let rotation=90-angle;rotation=(rotation+180)%360-180;
+    if(rotation>90)rotation-=180;if(rotation<-90)rotation+=180;
+    const size=[15,14.2,13.4,13.5,13.6,14.2][ri];
+    const tx=el('text',{x,y:y+size*.29,'text-anchor':'middle','class':'piece','font-size':size,transform:`rotate(${rotation},${x},${y})`},ring.opts[idx]);svg.appendChild(tx);
+  }
+}
+svg.append(el('circle',{cx,cy,r:bounds[0],fill:'#fff',stroke:'#191919','stroke-width':2}));
+svg.append(el('text',{x:cx,y:cy-25,'class':'centerText'},'PERSONA'));
+svg.append(el('text',{x:cx,y:cy-6,'class':'centerText'},'PERSONAJE'));
+svg.append(el('line',{x1:cx-31,y1:cy+5,x2:cx+31,y2:cy+5,stroke:'#999'}));
+svg.append(el('text',{x:cx,y:cy+26,'class':'centerText','font-size':'18'},'BIOTIPO'));
+svg.append(el('text',{x:cx,y:cy+39,'text-anchor':'middle','font-size':'8.4',fill:'#555','font-family':'Arial'},'biológico · psíquico'));
+svg.append(el('text',{x:cx,y:cy+49,'text-anchor':'middle','font-size':'8.4',fill:'#555','font-family':'Arial'},'social'));
+}
+function toggleExtra(ri,idx){const s=states[ri];if(idx===s.current)return; if(s.extra.includes(idx))s.extra=s.extra.filter(i=>i!==idx);else s.extra.push(idx);render()}
+function choose(ri,d){const s=states[ri];s.current=(s.current+d+rings[ri].opts.length)%rings[ri].opts.length;s.extra=s.extra.filter(i=>i!==s.current);render()}
+function rotate(ri,d){choose(ri,d)}
+function renderControls(){const target=document.getElementById('controls');target.replaceChildren();rings.forEach((ring,ri)=>{const s=states[ri];const wrap=document.createElement('div');wrap.className='ctrl';const l=document.createElement('strong');l.textContent=ring.id;const label=document.createElement('div');const name=document.createElement('strong');name.textContent=ring.name;const chosen=document.createElement('span');chosen.className='chosen';chosen.textContent=ring.opts[s.current]+(s.extra.length?' + '+s.extra.map(i=>ring.opts[i]).join(' + '):'');label.append(name,chosen);const buttons=document.createElement('div');buttons.className='actions';const prev=document.createElement('button');prev.className='mini';prev.textContent='◀';prev.title='Girar a la izquierda';prev.onclick=()=>rotate(ri,-1);const next=document.createElement('button');next.className='mini';next.textContent='▶';next.title='Girar a la derecha';next.onclick=()=>rotate(ri,1);const add=document.createElement('button');add.className='mini secondary';add.textContent='+';add.title='Añadir otra posibilidad además de la actual';add.onclick=()=>{const another=(s.current+1)%ring.opts.length;toggleExtra(ri,another)};const clear=document.createElement('button');clear.className='mini secondary';clear.textContent='×';clear.title='Quitar selecciones adicionales';clear.onclick=()=>{s.extra=[];render()};buttons.append(prev,next,add,clear);wrap.append(l,label,buttons);target.append(wrap)});}
+function renderSummary(){const out=document.getElementById('summary');out.replaceChildren();rings.forEach((ring,ri)=>{const p=document.createElement('p');const b=document.createElement('b');b.textContent=ring.short+': ';const s=states[ri];p.append(b,document.createTextNode([ring.opts[s.current],...s.extra.map(i=>ring.opts[i])].join(' · ')));out.append(p)})}
+function render(){renderWheel();renderControls();renderSummary()}
+document.getElementById('reset').onclick=()=>{states.forEach(s=>{s.current=0;s.extra=[]});render()};
+render();
+</script></body></html>
