@@ -1,0 +1,16 @@
+200	autor-mural.png	3256200
+200	obra-01-poeta-en-nueva-york.jpg	89937
+200	obra-03-manos-de-mariposa.jpg	71408
+200	obra-04-houston.jpg	85964
+200	obra-05-culinary.jpg	65744
+200	obra-07-piel-de-tierra.jpg	178428
+200	obra-08-pedro-y-el-capitan.jpg	49001
+200	obra-09-bodas-de-sangre.jpg	85060
+200	obra-10-funambulista.jpg	106938
+200	obra-12-mujermente-hablando.jpg	83757
+200	obra-14-paradoja.jpg	33791
+200	obra-15-persona.jpg	53084
+200	obra-16-marat-sade.jpg	51012
+200	obra-17-teatro-invisible.jpg	92516
+200	obra-21-aquel-dia-de-junio.jpg	101189
+200	obra-23-iris-de-dona.jpg	96127
